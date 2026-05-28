@@ -1,0 +1,24 @@
+[Unit]
+Description=UAV RF Payload capture daemon
+After=local-fs.target time-sync.target
+Wants=time-sync.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/payloadd /boot/firmware/mission.yaml
+Restart=on-failure
+RestartSec=2
+User=payload
+Group=payload
+# NVMe / I2C / GPIO access:
+SupplementaryGroups=dialout i2c gpio
+# Tighten everything that isn't needed:
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/data/captures
+PrivateTmp=yes
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

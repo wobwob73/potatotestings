@@ -1,0 +1,60 @@
+schema_version: 1
+
+mission:
+  id: "2026-05-28_sortie_01"
+  notes: "Hover at 30 m, 5 min, RF survey 2.4 GHz + sweep 400 MHz-6 GHz"
+
+storage:
+  base_dir: "/data/captures"
+  min_free_gb: 8
+
+uart_taps:
+  - name: "fc_to_c2"
+    device: "/dev/ttyAMA2"
+    baud: 57600
+    protocol: "mavlink"
+    description: "Flight controller MAVLink stream toward telemetry radio"
+  - name: "c2_to_fc"
+    device: "/dev/ttyAMA3"
+    baud: 57600
+    protocol: "mavlink"
+    description: "Telemetry radio output toward flight controller"
+  - name: "gps"
+    device: "/dev/ttyAMA4"
+    baud: 38400
+    protocol: "nmea_ubx"
+    description: "Onboard u-blox GPS"
+
+rf_power:
+  enabled: true
+  device: "ads1115"
+  i2c_bus: 1
+  i2c_addr: 0x48
+  channel: 0
+  sample_hz: 50
+  detector:
+    model: "AD8317"
+    slope_mv_per_db: -22.0
+    intercept_dbm: 0.0
+
+sdr:
+  enabled: true
+  driver: "hackrf"
+  plan:
+    - mode: "iq_capture"
+      center_hz: 2440000000
+      sample_rate: 8000000
+      bandwidth: 5000000
+      lna_gain: 16
+      vga_gain: 20
+      duration_s: 30
+    - mode: "sweep"
+      start_hz: 400000000
+      stop_hz: 6000000000
+      step_hz: 1000000
+      dwell_us: 5000
+      passes: 3
+
+time_sync:
+  pps_gpio: 18
+  prefer_gps_time: true

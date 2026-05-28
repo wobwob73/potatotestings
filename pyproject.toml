@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uav-rf-payload"
+version = "0.1.0"
+description = "Passive RF + avionics-bus capture payload for a UAV (Pi 5 8GB)."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "pyserial>=3.5",
+    "pyserial-asyncio>=0.6",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+airborne = [
+    "smbus2>=0.4",
+    "RPi.GPIO; platform_machine=='aarch64'",
+]
+decode = [
+    "pymavlink>=2.4",
+    "pyarrow>=15",
+    "numpy>=1.26",
+]
+report = [
+    "jinja2>=3.1",
+    "matplotlib>=3.8",
+    "plotly>=5.20",
+    "pandas>=2.2",
+]
+dev = [
+    "pytest>=8",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+payloadd        = "payload.airborne.payloadd.__main__:main"
+payload-mission = "payload.ground.mission.validate:main"
+payload-pull    = "payload.ground.ingest.pull:main"
+payload-report  = "payload.ground.report.build_report:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["payload*"]

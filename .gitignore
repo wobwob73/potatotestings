@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Captured sessions never live in git
+/data/
+/captures/
+*.sigmf-data
+*.sigmf-meta
+*.bin
+*.parquet
